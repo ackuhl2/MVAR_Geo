@@ -300,9 +300,10 @@ def configura_mapa(dfgeovis, antenas, agp, geovis, reg_ant, reg_alvo, indicador,
         style=style_function, labels=True))
 
     # Adiciona opções de tipos de terrenos ao mapa
-    tiles = ['OpenStreetMap', 'CartoDB dark_matter', 'CartoDB positron']
-    for tile in tiles:
-        folium.raster_layers.TileLayer(tile).add_to(mapa)
+    # Camadas sem chave de API (os tiles da CartoDB passaram a exigir chave)
+    tiles = [('OpenStreetMap', 'OpenStreetMap'), ('Esri.WorldGrayCanvas', 'Esri Cinza'), ('Esri.WorldImagery', 'Esri Satélite')]
+    for tile, nome in tiles:
+        folium.raster_layers.TileLayer(tile, name=nome).add_to(mapa)
 
     # Retira a legenda Original
     for key in Choropleth._children:
