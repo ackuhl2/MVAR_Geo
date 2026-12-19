@@ -1,5 +1,6 @@
 import pandas as pd
 from suporte.dados_vazios import aviso_sem_dados
+from suporte import atribuicao
 import folium
 from branca.element import Template, MacroElement
 import json
@@ -309,7 +310,7 @@ def configura_mapa(dfgeovis, geovis, reg_ant, reg_alvo, indicador, geofiltro, fi
 
     # Renderizando o mapa com algumas personalizações:
     if len(geofiltro) == 0:
-        mapa = folium.Map(location=[-16.31091683, -52.01412306], zoom_start=4, tiles='OpenStreetMap', name="Título do Mapa")
+        mapa = folium.Map(location=[-16.31091683, -52.01412306], zoom_start=4, tiles='OpenStreetMap', attr=atribuicao.OSM, name="Título do Mapa")
     else:
         base = base.loc[(base[geofiltro[0].upper()] == geofiltro[1])]
         for geo in listageo:
@@ -318,7 +319,7 @@ def configura_mapa(dfgeovis, geovis, reg_ant, reg_alvo, indicador, geofiltro, fi
                 coord = coord.loc[(coord[geo[1]] == geofiltro[1])]
                 lat, long = coord['LAT'].max(), coord['LONG'].max()
                 lat, long = lat.replace('.', '').replace(',', '.'), long.replace('.', '').replace(',', '.')
-                mapa = folium.Map(location=[lat, long], zoom_start=geo[2], tiles='OpenStreetMap', name="Título do Mapa")
+                mapa = folium.Map(location=[lat, long], zoom_start=geo[2], tiles='OpenStreetMap', attr=atribuicao.OSM, name="Título do Mapa")
                 break
 
     ##########################################################################################################
@@ -358,7 +359,8 @@ def configura_mapa(dfgeovis, geovis, reg_ant, reg_alvo, indicador, geofiltro, fi
     # A última camada da lista é a que aparece por padrão (fundo claro, como o antigo CartoDB positron)
     tiles = [('Esri.WorldImagery', 'Esri Satélite'), ('OpenStreetMap', 'OpenStreetMap'), ('Esri.WorldGrayCanvas', 'Esri Cinza')]
     for tile, nome in tiles:
-        folium.raster_layers.TileLayer(tile, name=nome).add_to(mapa)
+        folium.raster_layers.TileLayer(tile, name=nome, attr=atribuicao.ATRIBUICAO[tile]).add_to(mapa)
+    atribuicao.compacta_atribuicao(mapa)
 
         # Retira a legenda Original
     for key in Choropleth._children:
