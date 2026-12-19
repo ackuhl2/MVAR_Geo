@@ -355,7 +355,8 @@ def configura_mapa(dfgeovis, geovis, reg_ant, reg_alvo, indicador, geofiltro, fi
 
     # Adiciona opções de tipos de terrenos ao mapa
     # Camadas sem chave de API (os tiles da CartoDB passaram a exigir chave)
-    tiles = [('OpenStreetMap', 'OpenStreetMap'), ('Esri.WorldGrayCanvas', 'Esri Cinza'), ('Esri.WorldImagery', 'Esri Satélite')]
+    # A última camada da lista é a que aparece por padrão (fundo claro, como o antigo CartoDB positron)
+    tiles = [('Esri.WorldImagery', 'Esri Satélite'), ('OpenStreetMap', 'OpenStreetMap'), ('Esri.WorldGrayCanvas', 'Esri Cinza')]
     for tile, nome in tiles:
         folium.raster_layers.TileLayer(tile, name=nome).add_to(mapa)
 
