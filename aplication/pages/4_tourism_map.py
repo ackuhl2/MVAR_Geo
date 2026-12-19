@@ -314,7 +314,7 @@ elif exibir_coluna2 and exibir_coluna1:
             mapa1, txtrg1, dfgeovis1, faixa_sup1, conf_base1 = gera_mapa(antenas, agp1, geovis1, reg_ant1, reg_alvo1, indicador1, geofiltro1, faixa_sup, conf_base, indicador_base)
 
             st.markdown(f'**<span style="font-size:18px;">Regra: {txtrg1}</span>**', unsafe_allow_html=True)
-            mapa1 = st_folium(mapa1, use_container_width=True, height=550, returned_objects=[])  # Exibe o primeiro mapa usando folium_static
+            mapa1 = st_folium(mapa1, use_container_width=True, height=550, returned_objects=['last_active_drawing'])  # o clique filtra o mapa 2  # Exibe o primeiro mapa usando folium_static
 
             filtro_mapa2 = ''
             if mapa1['last_active_drawing']:
