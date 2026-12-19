@@ -1,11 +1,11 @@
-# Versões testadas com Python 3.12/3.13
-streamlit==1.68.0
-streamlit-folium==0.28.1
-folium==0.19.7
-branca==0.8.2
-geopandas==1.2.1
-pyogrio==0.13.0
-shapely==2.2.0
-pandas==2.2.3
-numpy==2.2.6
-altair==6.4.0
+# Faixas testadas com Python 3.12 e 3.14 (o Streamlit Cloud pode usar versões novas do Python)
+streamlit>=1.40,<2
+streamlit-folium>=0.22
+folium>=0.17,<0.20
+branca>=0.8
+geopandas>=1.0
+pyogrio>=0.10
+shapely>=2.0
+pandas>=2.2,<3
+numpy>=2.0
+altair>=5
