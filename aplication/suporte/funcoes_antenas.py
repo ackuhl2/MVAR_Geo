@@ -1,4 +1,5 @@
 import pandas as pd
+from suporte.dados_vazios import aviso_sem_dados
 import folium
 from branca.element import Template, MacroElement
 import json
@@ -58,7 +59,7 @@ def gera_regras(antenas, agp, geovis, reg_ant, reg_alvo, indicador, geofiltro, f
         qt_cons = int(df_cons['conexoes'].sum())
 
     # Define o caminho dos arquivos de dados geográficos
-    path = os.path.join(os.sep, 'Users', 'ANDERSON', 'PycharmProjects', 'mapa_de_calor', 'covid', 'aplicativo', 'suporte', '')
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '')
 
     # Gera a base do df, de acordo com a variável geovis
     localidade = pd.read_csv(os.path.join(path, geovis + ".csv"), delimiter=";", encoding='latin')
@@ -96,6 +97,10 @@ def gera_regras(antenas, agp, geovis, reg_ant, reg_alvo, indicador, geofiltro, f
         df[item] = df[item].apply(lambda x: str(x).replace('.', '').replace(',', '.')).astype(float)
 
     # Gera índices de suporte, confiança e lift
+    # Sem dados para os filtros escolhidos: devolve vazio para a página avisar o usuário
+    if df.empty:
+        return df, faixa_sup, conf_base
+
     df['supant'] = df.apply(lambda x: int(x['qtd_ant'] / n * 10000) / 100, axis=1)
     df['sup'] = df.apply(lambda x: int(x['qtd_alvo'] / n * 10000) / 100, axis=1)
     df['conf'] = df.apply(lambda x: int(x['qtd_alvo'] / x['qtd_ant'] * 10000) / 100, axis=1)
@@ -229,7 +234,7 @@ def gera_regras(antenas, agp, geovis, reg_ant, reg_alvo, indicador, geofiltro, f
 def configura_mapa(dfgeovis, antenas, agp, geovis, reg_ant, reg_alvo, indicador, geofiltro, base):
 
     # Define o caminho dos arquivos de coordenadas geográficas
-    path = os.path.join(os.sep, 'Users', 'ANDERSON', 'PycharmProjects', 'mapa_de_calor', 'covid', 'aplicativo', 'suporte', '')
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '')
 
     # Gera a base de regras para a geovisualização dos dados
     #dfgeovis = gera_regras(antenas, agp, geovis, reg_ant, reg_alvo, indicador, geofiltro)
@@ -265,6 +270,10 @@ def configura_mapa(dfgeovis, antenas, agp, geovis, reg_ant, reg_alvo, indicador,
     ##########################################################################################################
 
     # Cria o mapa base
+
+    # Nenhuma área sobrou depois dos filtros: avisa em vez de quebrar
+    if base.empty:
+        aviso_sem_dados()
 
     Choropleth = folium.Choropleth(
         geo_data=base,

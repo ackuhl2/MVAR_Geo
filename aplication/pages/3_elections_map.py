@@ -2,8 +2,12 @@ import streamlit as st
 import folium
 from branca.element import Template, MacroElement
 from streamlit_folium import st_folium
+import os
 import sys
-sys.path.insert(0, 'C:/Users/ANDERSON/PycharmProjects/mapa_de_calor/covid/aplication')
+APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, APP_DIR)
+from suporte import dados
+from suporte.dados_vazios import aviso_sem_dados
 from suporte import funcoes_eleicoes
 import os
 
@@ -11,6 +15,7 @@ import os
 st.set_page_config(layout="wide", initial_sidebar_state="expanded")
 
 #pega os dados gerados na página principal
+dados.inicializa_sessao(os.path.join(APP_DIR, 'suporte', ''))
 eleicoes = st.session_state['eleicoes']
 geo_uf = st.session_state['geo_uf']
 geo_meso = st.session_state['geo_meso']
@@ -25,7 +30,7 @@ st.subheader('Presidential Elections - 2018 and 2022 - 2nd Round', divider='grey
 st.write('<style>div.block-container{padding-top:2rem;padding-bottom: 1.5rem;padding-left: 0.5rem;padding-right: 0rem;}</style>', unsafe_allow_html=True)
 
 # Define o caminho dos arquivos de suporte do aplicativo
-path = os.path.join(os.sep, 'Users', 'ANDERSON', 'PycharmProjects', 'mapa_de_calor', 'covid', 'aplicativo', 'suporte', '')
+path = os.path.join(APP_DIR, 'suporte', '')
 
 # Cria funções de apoio
 def gera_geofiltro(id):
@@ -215,6 +220,9 @@ def gera_mapa(eleicoes, eleicao, geovis, reg_ant, reg_alvo, indicador, geofiltro
 
     #Gera dataframe base para o mapa
     dfregras, faixa_sup, conf_base = gera_regras(eleicoes, geovis, reg_ant, reg_alvo, indicador, geofiltro, faixa_sup, conf_base, indicador_base)
+
+    if dfregras.empty:
+        aviso_sem_dados()
 
     mapa,txtrg,dfgeovis = funcoes_eleicoes.configura_mapa(dfregras, geovis, reg_ant, reg_alvo, indicador, geofiltro, base, eleicao)
 
