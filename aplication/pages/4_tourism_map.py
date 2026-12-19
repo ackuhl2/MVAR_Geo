@@ -2,15 +2,20 @@ import streamlit as st
 import folium
 from branca.element import Template, MacroElement
 from streamlit_folium import st_folium
+import os
 import sys
-sys.path.insert(0, 'C:/Users/ANDERSON/PycharmProjects/mapa_de_calor/covid/aplication')
+APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, APP_DIR)
+from suporte import dados
+from suporte.dados_vazios import aviso_sem_dados
 from suporte import funcoes_antenas
 import os
 
 #Define a configuração base da página
 st.set_page_config(layout="wide", initial_sidebar_state="expanded")
 
-#pega os dados gerados na página principal
+#pega os dados gerados na página principal (carrega se a página foi aberta direto)
+dados.inicializa_sessao(os.path.join(APP_DIR, 'suporte', ''))
 geo_ra = st.session_state['geo_ra']
 geo_bairro = st.session_state['geo_bairro']
 dfra = st.session_state['dfra']
@@ -24,7 +29,7 @@ st.write('<style>div.block-container{padding-top:2rem;padding-bottom: 1.5rem;pad
 
 
 # Define o caminho dos arquivos de suporte do aplicativo
-path = os.path.join(os.sep, 'Users', 'ANDERSON', 'PycharmProjects', 'mapa_de_calor', 'covid', 'aplicativo', 'suporte', '')
+path = os.path.join(APP_DIR, 'suporte', '')
 
 
 # Cria funções de apoio
@@ -210,6 +215,9 @@ def gera_mapa(antenas, agp, geovis, reg_ant, reg_alvo, indicador, geofiltro, fai
     base = geo_coordenadas(geovis)
 
     dfregras, faixa_sup, conf_base = gera_regras(antenas, agp, geovis, reg_ant, reg_alvo, indicador, geofiltro, faixa_sup, conf_base, indicador_base)
+
+    if dfregras.empty:
+        aviso_sem_dados()
 
     mapa,txtrg,dfgeovis = funcoes_antenas.configura_mapa(dfregras, antenas, agp, geovis, reg_ant, reg_alvo, indicador, geofiltro, base)
 

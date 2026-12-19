@@ -1,0 +1,11 @@
+# Versões testadas com Python 3.12/3.13
+streamlit==1.68.0
+streamlit-folium==0.28.1
+folium==0.19.7
+branca==0.8.2
+geopandas==1.2.1
+pyogrio==0.13.0
+shapely==2.2.0
+pandas==2.2.3
+numpy==2.2.6
+altair==6.4.0
