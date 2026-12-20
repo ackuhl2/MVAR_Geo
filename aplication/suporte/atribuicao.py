@@ -34,29 +34,13 @@ _TEMPLATE = Template("""
   }
   .leaflet-control-attribution:hover a { color: #0078A8; }
   .leaflet-control-attribution:hover::before { display: none; }
-
-  /* Faixa embaixo do mapa onde o ícone (i) fica, fora da área do mapa */
-  .faixa-atribuicao {
-    height: 24px; box-sizing: border-box;
-    display: flex; align-items: center; justify-content: flex-end; padding-right: 4px;
-  }
-  .faixa-atribuicao .leaflet-control-attribution { background: #eee !important; }
+  .leaflet-left .leaflet-control-attribution { margin: 0 0 4px 4px; }
 </style>
 {% endmacro %}
 {% macro script(this, kwargs) %}
   {{ this._parent.get_name() }}.attributionControl.setPrefix(false);
-  // Tira o ícone (i) de cima do mapa e o põe na faixa logo abaixo
-  (function () {
-    var mapa = {{ this._parent.get_name() }};
-    var faixa = document.createElement('div');
-    faixa.className = 'faixa-atribuicao';
-    faixa.appendChild(mapa.attributionControl.getContainer());
-    // O mapa encolhe 24px e a faixa ocupa esse espaço, logo abaixo dele
-    var caixa = mapa.getContainer();
-    caixa.style.height = (caixa.offsetHeight - 24) + 'px';
-    caixa.insertAdjacentElement('afterend', faixa);
-    mapa.invalidateSize();
-  })();
+  // Ícone (i) no canto inferior esquerdo, longe da legenda (que fica à direita)
+  {{ this._parent.get_name() }}.attributionControl.setPosition('bottomleft');
 {% endmacro %}
 """)
 
