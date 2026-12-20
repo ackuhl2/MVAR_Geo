@@ -423,7 +423,7 @@ def add_line_legend(folium_map, title, width, colors, labels):
 
     <div id='maplegend' class='maplegend' 
         style='position: absolute; z-index:9999; border:2px solid grey; background-color:rgba(255, 255, 255, 0.8);
-         border-radius:5px; padding: 1px; font-size:12px; right: 3px; bottom: 39px; width: """ + str(width) + """px;'>
+         border-radius:5px; padding: 1px; font-size:12px; right: 3px; bottom: 28px; width: """ + str(width) + """px;'>
 
     <div class='legend-title'>""" + str(title) + """</div>
     <div class='legend-scale'>
