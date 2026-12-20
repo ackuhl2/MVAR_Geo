@@ -36,9 +36,8 @@ _TEMPLATE = Template("""
   .leaflet-control-attribution:hover::before { display: none; }
 
   /* Faixa embaixo do mapa onde o ícone (i) fica, fora da área do mapa */
-  .folium-map { height: calc(100% - 24px) !important; }
   .faixa-atribuicao {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 24px;
+    height: 24px; box-sizing: border-box;
     display: flex; align-items: center; justify-content: flex-end; padding-right: 4px;
   }
   .faixa-atribuicao .leaflet-control-attribution { background: #eee !important; }
@@ -52,7 +51,11 @@ _TEMPLATE = Template("""
     var faixa = document.createElement('div');
     faixa.className = 'faixa-atribuicao';
     faixa.appendChild(mapa.attributionControl.getContainer());
-    mapa.getContainer().insertAdjacentElement('afterend', faixa);
+    // O mapa encolhe 24px e a faixa ocupa esse espaço, logo abaixo dele
+    var caixa = mapa.getContainer();
+    caixa.style.height = (caixa.offsetHeight - 24) + 'px';
+    caixa.insertAdjacentElement('afterend', faixa);
+    mapa.invalidateSize();
   })();
 {% endmacro %}
 """)
