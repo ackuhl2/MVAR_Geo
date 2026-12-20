@@ -280,7 +280,7 @@ if exibir_coluna1 and not exibir_coluna2:
             mapa1, txtrg1, dfgeovis1, faixa_sup1, conf_base1 = gera_mapa(eleicoes, eleicao1, geovis1, reg_ant1, reg_alvo1, indicador1, geofiltro1, faixa_sup, conf_base, indicador_base)
 
             st.markdown(f'**<span style="font-size:16px;">Regra: {txtrg1}</span>**', unsafe_allow_html=True)
-            st_folium(mapa1, key='mapa1', use_container_width=True, height=574, returned_objects=[])  # Exibe o primeiro mapa usando folium_static
+            st_folium(mapa1, key='mapa1', use_container_width=True, height=550, returned_objects=[])  # Exibe o primeiro mapa usando folium_static
 
             if len(dfgeovis1) > 0:
                 gera_grafico(dfgeovis1, indicador1, geovis1)
@@ -298,7 +298,7 @@ elif exibir_coluna2 and not exibir_coluna1:
             mapa2, txtrg2, dfgeovis2, faixa_sup2, conf_base2 = gera_mapa(eleicoes, eleicao2, geovis2, reg_ant2, reg_alvo2, indicador2, geofiltro2, faixa_sup, conf_base, indicador_base)
 
             st.markdown(f'**<span style="font-size:16px;">Regra: {txtrg2}</span>**', unsafe_allow_html=True)
-            st_folium(mapa2, key='mapa2', use_container_width=True, height=574, returned_objects=[])   # Exibe o segundo mapa usando folium_static
+            st_folium(mapa2, key='mapa2', use_container_width=True, height=550, returned_objects=[])   # Exibe o segundo mapa usando folium_static
 
             if len(dfgeovis2) > 0:
                 gera_grafico(dfgeovis2, indicador2, geovis2)
@@ -316,7 +316,7 @@ elif exibir_coluna2 and exibir_coluna1:
             mapa1, txtrg1, dfgeovis1, faixa_sup1, conf_base1 = gera_mapa(eleicoes, eleicao1, geovis1, reg_ant1, reg_alvo1, indicador1, geofiltro1, faixa_sup, conf_base, indicador_base)
 
             st.markdown(f'**<span style="font-size:16px;">Regra: {txtrg1}</span>**', unsafe_allow_html=True)
-            mapa1 = st_folium(mapa1, key='mapa1', use_container_width=True, height=574, returned_objects=['last_active_drawing'])  # o clique filtra o mapa 2  # Exibe o primeiro mapa usando folium_static
+            mapa1 = st_folium(mapa1, key='mapa1', use_container_width=True, height=550, returned_objects=['last_active_drawing'])  # o clique filtra o mapa 2  # Exibe o primeiro mapa usando folium_static
 
             filtro_mapa2 = ''
             if mapa1['last_active_drawing']:
@@ -364,7 +364,7 @@ elif exibir_coluna2 and exibir_coluna1:
     with col2:
         if mapa2 != '':
             st.markdown(f'**<span style="font-size:16px;">Regra: {txtrg2}</span>**', unsafe_allow_html=True)
-            st_folium(mapa2, key='mapa2', use_container_width=True, height=574, returned_objects=[])  # Exibe o segundo mapa usando folium_static
+            st_folium(mapa2, key='mapa2', use_container_width=True, height=550, returned_objects=[])  # Exibe o segundo mapa usando folium_static
 
             if len(dfgeovis2) > 0:
                 gera_grafico(dfgeovis2, indicador2, geovis2)
